@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ * 캐릭터 상태 애니메이션. 지금은 이모지에 적용하지만, 클래스 이름이
+ * 상태(studying/resting/fatigue)에 묶여 있어 추후 이모지를 이미지/일러스트로
+ * 교체해도 동일한 클래스를 그대로 재사용할 수 있다.
+ */
+@keyframes char-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14%);
+  }
+}
+
+@keyframes char-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6%);
+  }
+}
+
+@keyframes char-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-4%) rotate(-4deg);
+  }
+  75% {
+    transform: translateX(4%) rotate(4deg);
+  }
+}
+
+.anim-char-studying {
+  display: inline-block;
+  animation: char-bounce 0.7s ease-in-out infinite;
+}
+
+.anim-char-resting {
+  display: inline-block;
+  animation: char-float 2.6s ease-in-out infinite;
+}
+
+.anim-char-fatigue {
+  display: inline-block;
+  animation: char-shake 0.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-char-studying,
+  .anim-char-resting,
+  .anim-char-fatigue {
+    animation: none;
+  }
+}
